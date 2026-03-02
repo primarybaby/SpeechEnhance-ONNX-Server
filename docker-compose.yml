@@ -1,0 +1,23 @@
+version: "3.9"
+services:
+  worker0:
+    build: .
+    container_name: se_worker0 
+    command: python server.py 0 
+    volumes:
+      - /dev/shm:/dev/shm
+    restart: always 
+  worker1:
+    build: .
+    container_name: se_worker1
+    command: python server.py 1
+    volumes:
+      - /dev/shm:/dev/shm
+    restart: always
+  worker2:
+    build: .
+    container_name: se_worker2
+    command: python server.py 2
+    volumes:
+      - /dev/shm:/dev/shm
+    restart: always
